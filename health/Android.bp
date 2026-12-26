@@ -1,0 +1,7 @@
+cc_library_shared {
+    name: "android.hardware.health@2.1-impl-noah",
+    stem: "android.hardware.health@2.0-impl-2.1-noah",
+    defaults: ["android.hardware.health@2.1-impl-defaults"],
+    vendor: true,
+    srcs: ["Health.cpp"],
+}
