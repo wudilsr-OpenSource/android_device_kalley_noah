@@ -1,0 +1,3 @@
+# libinit reads soc0/{family,soc_id} before publishing the SoC properties.
+allow init sysfs_soc:file open;
+allow init proc_cpufreq:filesystem associate;

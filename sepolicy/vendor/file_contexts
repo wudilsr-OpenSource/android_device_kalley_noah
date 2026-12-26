@@ -1,0 +1,4 @@
+/(vendor|system/vendor)/bin/hw/android\.hardware\.audio\.service\.mediatek    u:object_r:hal_audio_default_exec:s0
+/vendor/lib(64)?/libunwindstack-v31\.so                                      u:object_r:same_process_hal_file:s0
+
+/dev/socket/bip_socket    u:object_r:bip_socket:s0
