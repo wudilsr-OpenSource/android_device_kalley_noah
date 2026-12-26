@@ -1,47 +1,57 @@
 # Audio
 ro.audio.silent=0
-audio.dsp.data.factor=0.11
-ro.audio.monitorRotation=true
-
-# Camera
-ro.camera.sound.forced=0
-
-# Crypto
-ro.crypto.volume.filenames_mode=aes-256-cts
+ro.audio.usb.period_us=16000
 
 # Display
-ro.opengles.version=196610
+debug.sf.early.app.duration=20000000
+debug.sf.early.sf.duration=27600000
+debug.sf.earlyGl.app.duration=20000000
+debug.sf.earlyGl.sf.duration=27600000
+debug.sf.hwc.min.duration=17000000
+debug.sf.late.app.duration=20000000
+debug.sf.late.sf.duration=27600000
+debug.sf.use_phase_offsets_as_durations=1
 
-# IPO
-sys.ipo.disable=1
-sys.ipo.pwrdncap=2
-
-# Kernel
-ro.kernel.zio=38,108,105,16
-
-# Performance
-ro.mtk_perf_simple_start_win=1
-ro.mtk_perf_fast_start_win=1
-ro.mtk_perf_response_time=1
-
-# Recents
-ro.recents.grid=true
-
-# USB
-ro.sys.usb.bicr=no
-ro.sys.usb.charging.only=yes
-ro.sys.usb.mtp.whql.enable=0
-ro.sys.usb.storage.type=adb
-ro.vendor.usb.vid=0x17EF
+# Media
+debug.stagefright.c2inputsurface=-1
+media.stagefright.thumbnail.prefer_hw_codecs=true
 
 # Wi-Fi
 wifi.direct.interface=p2p0
 wifi.interface=wlan0
 wifi.tethering.interface=ap0
-ro.wifi.channels=
-ro.mediatek.wlan.wsc=1
-ro.mediatek.wlan.p2p=1
-mediatek.wlan.ctia=0
 
-# Zygote
+# Miscellaneous
+dalvik.vm.dex2oat-updatable-bcp-packages-file=/system/etc/updatable-bcp-packages.txt
+dalvik.vm.ps-min-first-save-ms=150000
+mediatek.wlan.ctia=0
+persist.log.tag.Telecom=I
+persist.sys.fuse.passthrough.enable=true
+persist.sys.timezone=Asia/Shanghai
+persist.vendor.vzw_device_type=0
+persist.vendor.wfc.sys_wfc_support=1
+qemu.hw.mainkeys=0
+ro.camera.sound.forced=0
+ro.config.per_app_memcg=false
+ro.iorapd.enable=false
+ro.mediatek.version.branch=alps-mp-s0.mssi1
+ro.mediatek.wlan.p2p=1
+ro.mediatek.wlan.wsc=1
+ro.mtk_perf_fast_start_win=1
+ro.mtk_perf_response_time=1
+ro.mtk_perf_simple_start_win=1
+ro.product.property_source_order=odm,vendor,product,system
+ro.sys.usb.bicr=no
+ro.sys.usb.charging.only=yes
+ro.sys.usb.mtp.whql.enable=0
+ro.sys.usb.storage.type=mtp
+ro.vendor.mtk_cta_set=1
+ro.vendor.mtk_flv_playback_support=1
+ro.vendor.mtk_omacp_support=1
+ro.vendor.mtk_telephony_add_on_policy=0
 ro.zygote.preload.enable=0
+sys.ipo.disable=1
+sys.ipo.pwrdncap=2
+vendor.mtk_thumbnail_optimization=true
+vendor.rild.libargs=-d /dev/ttyC0
+vendor.rild.libpath=mtk-ril.so

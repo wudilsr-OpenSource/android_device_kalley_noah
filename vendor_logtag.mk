@@ -6,10 +6,9 @@ VENDOR_LOG_LEVEL_I=S
 VENDOR_LOG_LEVEL_D=S
 endif
 
-PRODUCT_PROPERTY_OVERRIDES += \
+PRODUCT_VENDOR_PROPERTIES += \
     persist.log.tag.CdmaMoSms=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.CdmaMtSms=$(VENDOR_LOG_LEVEL_I) \
-    persist.log.tag.RILMUXD=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.RILMUXD=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.AT=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.RILC-MTK=$(VENDOR_LOG_LEVEL_I) \
@@ -244,8 +243,6 @@ PRODUCT_PROPERTY_OVERRIDES += \
     persist.log.tag.CarrierExpressServiceImpl=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.CarrierExpressServiceImplExt=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.PhoneConfigurationSettings=$(VENDOR_LOG_LEVEL_I) \
-    persist.log.tag.CdmaMoSms=$(VENDOR_LOG_LEVEL_I) \
-    persist.log.tag.CdmaMtSms=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.libPowerHal=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.powerd=$(VENDOR_LOG_LEVEL_I) \
     persist.log.tag.mtkpower@1.0-impl=$(VENDOR_LOG_LEVEL_I) \

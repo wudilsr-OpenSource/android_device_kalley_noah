@@ -1,1 +1,9 @@
 persist.device_config.runtime_native.usap_pool_enabled=false
+
+# Device identity
+persist.sys.yyt.brand=S17_Pro_mini
+persist.sys.yyt.brand_def=S17_Pro_mini
+persist.sys.yyt.device=S17_Pro_mini
+persist.sys.yyt.device_def=S17_Pro_mini
+persist.sys.yyt.model=2025418
+persist.sys.yyt.model_def=2025418
