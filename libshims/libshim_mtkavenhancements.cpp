@@ -12,10 +12,12 @@ extern "C" {
     }
 
     void _ZN7android12ImageDecoderC2ERKNS_7AStringERKNS_2spINS_8MetaDataEEERKNS4_INS_12IMediaSourceEEE(void *thisptr, const AString &componentName, const sp<MetaData> &trackMeta, const sp<IMediaSource> &source) {
+        (void)thisptr; (void)componentName; (void)trackMeta; (void)source;
         // no-op, the explicit constructor was rewritten
     }
 
     void _ZN7android12ImageDecoderC1ERKNS_7AStringERKNS_2spINS_8MetaDataEEERKNS4_INS_12IMediaSourceEEE(void *thisptr, const AString &componentName, const sp<MetaData> &trackMeta, const sp<IMediaSource> &source) {
+        (void)thisptr; (void)componentName; (void)trackMeta; (void)source;
         // no-op, the explicit constructor was rewritten
     }
 }

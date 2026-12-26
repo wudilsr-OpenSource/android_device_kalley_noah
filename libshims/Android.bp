@@ -23,6 +23,14 @@ cc_library {
     vendor: true,
 }
 
+cc_library_shared {
+    name: "libshim_crypto",
+    srcs: ["libshim_crypto.cpp"],
+    compile_multilib: "64",
+    vendor: true,
+    shared_libs: ["libcrypto"],
+}
+
 cc_library {
     name: "libshim_memset",
     vendor: true,
