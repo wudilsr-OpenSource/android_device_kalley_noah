@@ -25,18 +25,13 @@
    IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
  */
 
-#include <stdlib.h>
+#include <cstring>
+#include <string>
 #define _REALLY_INCLUDE_SYS__SYSTEM_PROPERTIES_H_
 #include <sys/_system_properties.h>
 #include <sys/sysinfo.h>
-#include <fcntl.h>
-#include <stdio.h>
-#include <unistd.h>
-#include <sys/stat.h>
-#include <sys/types.h>
 
 #include <android-base/file.h>
-#include <android-base/logging.h>
 #include <android-base/strings.h>
 
 #include <android-base/properties.h>
@@ -58,9 +53,8 @@ void property_override(char const prop[], char const value[])
 
 void set_go_default_props() {
     struct sysinfo sys;
-    sysinfo(&sys);
-
-    if (sys.totalram <= 3072ull * 1024 * 1024) {
+    if (sysinfo(&sys) != 0) return;
+    if (static_cast<unsigned long long>(sys.totalram) * sys.mem_unit <= 3072ull * 1024 * 1024) {
         // Set lowram options
         property_override("ro.config.low_ram", "true");
         property_override("ro.lmk.critical_upgrade", "true");
@@ -79,6 +73,18 @@ void set_go_default_props() {
     }
 }
 
+static void set_soc_property(const char* path, const char* prop, const char* vendor_prop) {
+    std::string value;
+    if (!ReadFileToString(path, &value)) return;
+    value = android::base::Trim(value);
+    if (value.empty()) return;
+
+    if (GetProperty(prop, "").empty()) property_override(prop, value.c_str());
+    if (GetProperty(vendor_prop, "").empty()) property_override(vendor_prop, value.c_str());
+}
+
 void vendor_load_properties() {
+    set_soc_property("/sys/devices/soc0/family", "ro.soc.manufacturer", "ro.vendor.soc.manufacturer");
+    set_soc_property("/sys/devices/soc0/soc_id", "ro.soc.model", "ro.vendor.soc.model");
     set_go_default_props();
 }
