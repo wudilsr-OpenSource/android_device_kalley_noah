@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<module-metadata>
+    <module name="@string/noah_wifi_module" packageName="com.android.wifi" isHidden="false" />
+</module-metadata>
