@@ -15,26 +15,25 @@
 # limitations under the License.
 
 import common
-import re
+
 
 def FullOTA_InstallEnd(info):
-  OTA_InstallEnd(info)
-  return
+  OTA_InstallEnd(info, info.input_zip)
+
 
 def IncrementalOTA_InstallEnd(info):
-  OTA_InstallEnd(info)
-  return
+  OTA_InstallEnd(info, info.target_zip)
 
-def AddImage(info, basename, dest):
-  path = "IMAGES/" + basename
-  if path not in info.input_zip.namelist():
-    return
 
-  data = info.input_zip.read(path)
-  common.ZipWriteStr(info.output_zip, basename, data)
-  info.script.AppendExtra('package_extract_file("%s", "%s");' % (basename, dest))
-
-def OTA_InstallEnd(info):
-  info.script.Print("Patching firmware images...")
-  AddImage(info, "vbmeta.img", "/dev/block/by-name/vbmeta")
-  return
+def OTA_InstallEnd(info, target_zip):
+  info.script.Print("Updating verified boot metadata...")
+  # Write the top-level image last, after both chained partitions.
+  for partition in ("vbmeta_system", "vbmeta_vendor", "vbmeta"):
+    filename = partition + ".img"
+    data = target_zip.read("IMAGES/" + filename)
+    if not data or len(data) > 8 * 1024 * 1024:
+      raise ValueError("Invalid image size for " + filename)
+    common.ZipWriteStr(info.output_zip, filename, data)
+    info.script.AppendExtra(
+        'assert(package_extract_file("%s", "/dev/block/by-name/%s"));' %
+        (filename, partition))
