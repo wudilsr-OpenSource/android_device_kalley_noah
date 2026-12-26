@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Gravity.TOP | Gravity.LEFT; SystemUI also reads the user's panel side. -->
+    <integer name="volume_dialog_gravity">51</integer>
+</resources>

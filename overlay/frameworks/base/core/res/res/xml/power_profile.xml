@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <device name="Android">
-    <item name="ambient.on">0.1</item>
+    <item name="ambient.on.display0">0.1</item>
     <item name="screen.on.display0">0.1</item>
     <item name="screen.full.display0">0.1</item>
     <item name="bluetooth.active">0.1</item>
@@ -23,7 +23,7 @@
         <value>4</value>
         <value>4</value>
     </array>
-    <array name="cpu.speeds.cluster0">
+    <array name="cpu.core_speeds.cluster0">
         <value>2301000</value>
         <value>2215000</value>
         <value>2139000</value>
@@ -41,7 +41,7 @@
         <value>979000</value>
         <value>900000</value>
     </array>
-    <array name="cpu.speeds.cluster1">
+    <array name="cpu.core_speeds.cluster1">
         <value>1800000</value>
         <value>1682000</value>
         <value>1579000</value>
@@ -59,7 +59,7 @@
         <value>501000</value>
         <value>400000</value>
     </array>
-    <array name="cpu.active.cluster0">
+    <array name="cpu.core_power.cluster0">
         <value>947</value>
         <value>856</value>
         <value>765</value>
@@ -77,7 +77,7 @@
         <value>102</value>
         <value>61</value>
     </array>
-    <array name="cpu.active.cluster1">
+    <array name="cpu.core_power.cluster1">
         <value>576</value>
         <value>510</value>
         <value>444</value>
@@ -99,7 +99,7 @@
     <array name="memory.bandwidths">
         <value>22.7</value>
     </array>
-    <item name="battery.capacity">5100</item>
+    <item name="battery.capacity">1800</item>
     <item name="wifi.controller.idle">0</item>
     <item name="wifi.controller.rx">0</item>
     <item name="wifi.controller.tx">0</item>

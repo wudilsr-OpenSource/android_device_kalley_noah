@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright 2022 The Android Open Source Project
+     SPDX-License-Identifier: Apache-2.0 -->
+<com.android.systemui.shared.clocks.AnimatableClockView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:gravity="center_horizontal"
+    android:textSize="@dimen/large_clock_text_size"
+    android:autoSizeTextType="uniform"
+    android:autoSizeMinTextSize="100dp"
+    android:autoSizeMaxTextSize="@dimen/large_clock_text_size"
+    android:autoSizeStepGranularity="1dp"
+    android:maxLines="2"
+    android:fontFamily="@*android:string/config_clockFontFamily"
+    android:typeface="monospace"
+    android:textAlignment="center"
+    android:includeFontPadding="false"
+    android:elegantTextHeight="false"
+    chargeAnimationDelay="200"
+    dozeWeight="200"
+    lockScreenWeight="400" />
