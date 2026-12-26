@@ -16,8 +16,6 @@
 /dev/block/platform/bootdevice/by-name/md1img    0640    root    system
 /dev/block/platform/bootdevice/by-name/md1img_a  0640    root    system
 /dev/block/platform/bootdevice/by-name/md1img_b  0640    root    system
-/dev/block/platform/bootdevice/by-name/md1dsp    0660    root    system
-/dev/block/platform/bootdevice/by-name/lenovoraw 0600    system  system
 
 # OTP
 /dev/otp                  0660   system     system
@@ -45,9 +43,8 @@
 /dev/fm                   0660   media     media
 
 # NFC
-/dev/msr3110              0666   root       root
-/dev/mt6605               0660   nfc        radio
 /dev/st21nfc              0660   nfc        radio
+/dev/st54spi              0660   secure_element        secure_element
 
 # MTK BTIF driver
 /dev/btif                 0600   system     system
@@ -89,24 +86,11 @@
 /dev/ccci3_raw_audio      0660   audio      audio
 /dev/eemcs_aud            0660   audio      audio
 /dev/irtx                 0660   system     system
+/dev/lirc*                0660   root       system
 /dev/ir-learning          0660   system     system
 # SGX device node
 /dev/pvrsrvkm             0666   root       root
 /dev/pvr_sync             0666   root       root
-
-
-/sys/devices/platform/1100d000.i2c6/i2c-6/6-0064/leds/green   delay_on      0664  system   system
-/sys/devices/platform/1100d000.i2c6/i2c-6/6-0064/leds/green   delay_off      0664  system   system
-/sys/devices/platform/1100d000.i2c6/i2c-6/6-0064/leds/red   delay_on      0664  system   system
-/sys/devices/platform/1100d000.i2c6/i2c-6/6-0064/leds/red   delay_off      0664  system   system
-/sys/devices/platform/1100d000.i2c6/i2c-6/6-0064/leds/blue   delay_on      0664  system   system
-/sys/devices/platform/1100d000.i2c6/i2c-6/6-0064/leds/blue   delay_off      0664  system   system
-/sys/class/leds/green   delay_on      0664  system   system
-/sys/class/leds/green   delay_off      0664  system   system
-/sys/class/leds/red   delay_on      0664  system   system
-/sys/class/leds/red   delay_off      0664  system   system
-/sys/class/leds/blue   delay_on      0664  system   system
-/sys/class/leds/blue   delay_off      0664  system   system
 
 #GPIO
 /dev/mtgpio               0600   radio      root
@@ -134,8 +118,4 @@
 /dev/ttyACM0              0660   radio      radio
 
 # TrustKernel add
-/dev/tkcoredrv            0660   system     system
-
-# TrustKernel add
-/sys/class/power_supply/charger charge_enabled 0666 root root
-
+/dev/tkcoredrv            0600   system     system
