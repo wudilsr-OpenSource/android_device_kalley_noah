@@ -1,2 +1,39 @@
 soong_namespace {
 }
+
+android_app_import {
+    name: "ImsService",
+    owner: "kalley",
+    apk: "system/priv-app/ImsService/ImsService.apk",
+    certificate: "platform",
+    privileged: true,
+    // Stock declares optional operator libraries missing from AOSP.
+    enforce_uses_libs: false,
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// Vendor RC interfaces with prebuilt implementations and no local .hal sources.
+prebuilt_hidl_interfaces {
+    name: "noah_prebuilt_hidl_interfaces",
+    interfaces: [
+        "vendor.mediatek.hardware.apmonitor@2.0::IApmService",
+        "vendor.mediatek.hardware.atci@1.0::IAtcid",
+        "vendor.mediatek.hardware.composer_ext@1.0::IComposerExt",
+        "vendor.mediatek.hardware.dmc@1.0::IDmcService",
+        "vendor.mediatek.hardware.dmc@1.1::IDmcService",
+        "vendor.mediatek.hardware.dmc@1.2::IDmcService",
+        "vendor.mediatek.hardware.keymaster_attestation@1.0::IKeymasterDevice",
+        "vendor.mediatek.hardware.keymaster_attestation@1.1::IKeymasterDevice",
+        "vendor.mediatek.hardware.mmagent@1.0::IMMAgent",
+        "vendor.mediatek.hardware.mmagent@1.1::IMMAgent",
+        "vendor.mediatek.hardware.mms@1.0::IMms",
+        "vendor.mediatek.hardware.mms@1.1::IMms",
+        "vendor.mediatek.hardware.mms@1.2::IMms",
+        "vendor.mediatek.hardware.mms@1.3::IMms",
+        "vendor.mediatek.hardware.mms@1.4::IMms",
+        "vendor.mediatek.hardware.mms@1.5::IMms",
+        "vendor.mediatek.hardware.mms@1.6::IMms",
+    ],
+}

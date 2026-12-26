@@ -1,0 +1,105 @@
+Use Android 13 SMS APIs and avoid loading the unavailable VT JNI on voice calls.
+
+--- /dev/null
++++ b/com/mediatek/ims/ril/NoahSms.smali
+@@ -0,0 +1,11 @@
++.class public final Lcom/mediatek/ims/ril/NoahSms;
++.super Ljava/lang/Object;
++
++.method public static newSmsMessageFromCdmaSmsMessage(Landroid/hardware/radio/V1_0/CdmaSmsMessage;)Landroid/telephony/SmsMessage;
++    .locals 1
++    invoke-static {p0}, Lcom/android/internal/telephony/RILUtils;->convertHalCdmaSmsMessage(Landroid/hardware/radio/V1_0/CdmaSmsMessage;)Lcom/android/internal/telephony/cdma/SmsMessage;
++    move-result-object p0
++    new-instance v0, Landroid/telephony/SmsMessage;
++    invoke-direct {v0, p0}, Landroid/telephony/SmsMessage;-><init>(Lcom/android/internal/telephony/SmsMessageBase;)V
++    return-object v0
++.end method
+--- a/com/mediatek/ims/ImsCallSessionProxy.smali
++++ b/com/mediatek/ims/ImsCallSessionProxy.smali
+@@ -1185,5 +1185,1 @@
+-    const-string v1, "persist.vendor.vilte_support"
+-
+-    invoke-static {v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v1
++    const-string v1, "0"
+@@ -11531,5 +11527,1 @@
+-    const-string v0, "persist.vendor.vilte_support"
+-
+-    invoke-static {v0}, Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
++    const-string v0, "0"
+--- a/com/mediatek/ims/internal/ImsVTProviderUtil.smali
++++ b/com/mediatek/ims/internal/ImsVTProviderUtil.smali
+@@ -559,47 +559,4 @@
+ .method public static isVideoCallOnByPlatform()Z
+-    .registers 3
+-
+-    .line 888
+-    const-string v0, "persist.vendor.vilte_support"
+-
+-    const-string v1, "0"
+-
+-    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    const-string v2, "1"
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-nez v0, :cond_1f
+-
+-    .line 889
+-    const-string v0, "persist.vendor.viwifi_support"
+-
+-    invoke-static {v0, v1}, Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    invoke-virtual {v0, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+-
+-    move-result v0
+-
+-    if-eqz v0, :cond_1d
+-
+-    goto :goto_1f
+-
+-    :cond_1d
++    .locals 1
+     const/4 v0, 0x0
+-
+-    goto :goto_20
+-
+-    :cond_1f
+-    :goto_1f
+-    const/4 v0, 0x1
+-
+-    .line 888
+-    :goto_20
+     return v0
+--- a/com/mediatek/ims/ril/ImsRadioIndication.smali
++++ b/com/mediatek/ims/ril/ImsRadioIndication.smali
+@@ -490 +490 @@
+-    invoke-static {p2}, Lcom/android/internal/telephony/cdma/SmsMessageConverter;->newSmsMessageFromCdmaSmsMessage(Landroid/hardware/radio/V1_0/CdmaSmsMessage;)Landroid/telephony/SmsMessage;
++    invoke-static {p2}, Lcom/mediatek/ims/ril/NoahSms;->newSmsMessageFromCdmaSmsMessage(Landroid/hardware/radio/V1_0/CdmaSmsMessage;)Landroid/telephony/SmsMessage;
+@@ -2757 +2757 @@
+-    invoke-static {p2}, Lcom/android/internal/telephony/RIL;->arrayListToPrimitiveArray(Ljava/util/ArrayList;)[B
++    invoke-static {p2}, Lcom/android/internal/telephony/RILUtils;->arrayListToPrimitiveArray(Ljava/util/ArrayList;)[B
+@@ -2829 +2829 @@
+-    invoke-static {p2}, Lcom/android/internal/telephony/RIL;->arrayListToPrimitiveArray(Ljava/util/ArrayList;)[B
++    invoke-static {p2}, Lcom/android/internal/telephony/RILUtils;->arrayListToPrimitiveArray(Ljava/util/ArrayList;)[B
+--- a/com/mediatek/ims/ril/ImsRadioIndicationV2.smali
++++ b/com/mediatek/ims/ril/ImsRadioIndicationV2.smali
+@@ -490 +490 @@
+-    invoke-static {p2}, Lcom/android/internal/telephony/cdma/SmsMessageConverter;->newSmsMessageFromCdmaSmsMessage(Landroid/hardware/radio/V1_0/CdmaSmsMessage;)Landroid/telephony/SmsMessage;
++    invoke-static {p2}, Lcom/mediatek/ims/ril/NoahSms;->newSmsMessageFromCdmaSmsMessage(Landroid/hardware/radio/V1_0/CdmaSmsMessage;)Landroid/telephony/SmsMessage;
+@@ -2608 +2608 @@
+-    invoke-static {p2}, Lcom/android/internal/telephony/RIL;->arrayListToPrimitiveArray(Ljava/util/ArrayList;)[B
++    invoke-static {p2}, Lcom/android/internal/telephony/RILUtils;->arrayListToPrimitiveArray(Ljava/util/ArrayList;)[B
+@@ -2680 +2680 @@
+-    invoke-static {p2}, Lcom/android/internal/telephony/RIL;->arrayListToPrimitiveArray(Ljava/util/ArrayList;)[B
++    invoke-static {p2}, Lcom/android/internal/telephony/RILUtils;->arrayListToPrimitiveArray(Ljava/util/ArrayList;)[B

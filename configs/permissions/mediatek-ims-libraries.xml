@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <!-- Use the optional library requested by the stock IMS manifest. -->
+    <library name="mediatek-common" file="/system/framework/mediatek-common.jar" />
+    <library name="com.mediatek.ims.plugin" file="/system/framework/mediatek-ims-base.jar"
+        dependency="mediatek-common" />
+</permissions>
