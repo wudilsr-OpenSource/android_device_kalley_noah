@@ -99,7 +99,7 @@
     <array name="memory.bandwidths">
         <value>22.7</value>
     </array>
-    <item name="battery.capacity">1800</item>
+    <item name="battery.capacity">1780</item>
     <item name="wifi.controller.idle">0</item>
     <item name="wifi.controller.rx">0</item>
     <item name="wifi.controller.tx">0</item>
@@ -123,6 +123,18 @@
         <value>0</value>
     </array>
     <item name="modem.controller.voltage">0</item>
+    <modem>
+        <sleep>0</sleep>
+        <idle>0</idle>
+        <active rat="DEFAULT">
+            <receive>0</receive>
+            <transmit level="0">0</transmit>
+            <transmit level="1">0</transmit>
+            <transmit level="2">0</transmit>
+            <transmit level="3">0</transmit>
+            <transmit level="4">0</transmit>
+        </active>
+    </modem>
     <array name="gps.signalqualitybased">
         <value>0</value>
         <value>0</value>
