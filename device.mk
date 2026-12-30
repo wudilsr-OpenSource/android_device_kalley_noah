@@ -32,6 +32,7 @@ PRODUCT_ENFORCE_RRO_EXCLUDED_OVERLAYS += $(LOCAL_PATH)/overlay-no-gms/packages/m
 endif
 
 PRODUCT_PACKAGES += \
+    NetworkStackConfigOverlayNoah \
     TetheringConfigOverlayNoah
 
 PRODUCT_AAPT_CONFIG := normal
