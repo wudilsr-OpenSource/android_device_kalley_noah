@@ -157,6 +157,9 @@
          so that applications can still use their own mechanisms. -->
     <bool name="config_enableAutoPowerModes">true</bool>
 
+    <!-- The sensor HAL exposes no wake-up motion sensor for deep Doze. -->
+    <bool name="config_autoPowerModeUseMotionSensor">false</bool>
+
     <!-- Enable lockscreen rotation by default -->
     <bool name="config_enableLockScreenRotation">true</bool>
 
