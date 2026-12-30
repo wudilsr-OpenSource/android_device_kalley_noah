@@ -14,8 +14,11 @@
     <string name="config_wlan_data_service_package" translatable="false">com.google.android.iwlan</string>
     <string name="config_wlan_network_service_package" translatable="false">com.google.android.iwlan</string>
 
-    <!-- Stock A17 path in physical pixels, relative to the top center. -->
-    <string name="config_mainBuiltInDisplayCutout" translatable="false">M 0,0 L -20,0 L -20,66 L 120,66 L 120,0 Z</string>
+    <!-- Centered front camera, in physical pixels relative to the top center. -->
+    <string name="config_mainBuiltInDisplayCutout" translatable="false">
+        M 27,41 A 27,27 0 0 1 0,68 27,27 0 0 1 -27,41 27,27 0 0 1 0,14 27,27 0 0 1 27,41 Z
+    </string>
+    <string name="config_mainBuiltInDisplayCutoutRectApproximation" translatable="false">M -30,0 h 60 v 70 h -60 Z</string>
 
     <!-- Flag indicating whether the current device is "voice capable".
          If true, this means that the device supports circuit-switched
