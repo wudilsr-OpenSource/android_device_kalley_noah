@@ -6,6 +6,7 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_gravity="center"
+    android:translationY="80dp"
     android:gravity="center_horizontal"
     android:textSize="@dimen/large_clock_text_size"
     android:autoSizeTextType="uniform"

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Keep the first tile row below the 70 px camera inset at 180 dpi. -->
+    <dimen name="large_screen_shade_header_min_height">66dp</dimen>
+    <!-- Keep the expanded brightness slider below the date and status icons. -->
+    <dimen name="qs_panel_padding_top">112dp</dimen>
+    <dimen name="qs_tile_start_padding">12dp</dimen>
+    <dimen name="qs_label_container_margin">6dp</dimen>
+</resources>
