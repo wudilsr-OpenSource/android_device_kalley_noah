@@ -47,6 +47,9 @@
          This can be overridden to false for devices that support voice and/or sms . -->
     <bool name="config_mobile_data_capable">true</bool>
 
+    <bool name="config_dreamsSupported">false</bool>
+    <bool name="config_skipScreenOnBrightnessRamp">true</bool>
+
     <!-- If this is true, the screen will come on when you unplug usb/power/whatever. -->
     <bool name="config_unplugTurnsOnScreen">true</bool>
 
